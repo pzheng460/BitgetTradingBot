@@ -1,0 +1,35 @@
+mode: PAPER  # 模拟盘模式
+
+account:
+  api_key: ""          # 模拟盘不需要
+  api_secret: ""
+  api_passphrase: ""
+
+symbol:
+  base: "BTC"
+  quote: "USDT"
+  pair: "BTCUSDT"
+
+strategy:
+  type: "dual_ma"
+  granularity: "4h"
+  fast_ma: 9
+  slow_ma: 21
+
+paper:
+  initial_usdt: 10000      # 模拟账户初始资金
+  taker_fee: 0.001         # 手续费假设
+  buy_quote_fraction: 0.98  # 买入时最多使用 98% 的资金
+
+limits:
+  min_notional_usdt: 5.0   # 最小成交额（防止过小交易）
+
+paths:
+  log_dir: "logs"
+  state_dir: "state"
+  trade_csv: "logs/trades.csv"
+  log_file: "logs/bitget_dual_ma.log"
+
+http:
+  base_url: "https://api.bitget.com"
+  poll_sec: 60             # 每隔 60 秒检查一次行情

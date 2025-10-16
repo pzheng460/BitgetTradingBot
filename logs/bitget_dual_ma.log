@@ -1,0 +1,62 @@
+2025-10-16 00:56:49,394 | INFO | 启动 Bitget 双均线异步机器人 | MODE=PAPER | SYMBOL=BTCUSDT | 4h | fast=9 slow=21
+2025-10-16 00:56:49,394 | INFO | PAPER 初始状态: PaperState(usdt=10000.0, base=0.0, taker_fee=0.001, initial_equity=10000.0, last_price=0.0)
+2025-10-16 00:57:19,442 | ERROR | 未预期异常：
+Traceback (most recent call last):
+  File "/Users/peterzheng/Code/Python/BitgetTradingBot/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 770, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/peterzheng/Code/Python/BitgetTradingBot/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 725, in _connect_and_send_request
+    conn = await self._connector.connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/peterzheng/Code/Python/BitgetTradingBot/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 642, in connect
+    proto = await self._create_connection(req, traces, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/peterzheng/Code/Python/BitgetTradingBot/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1209, in _create_connection
+    _, proto = await self._create_direct_connection(req, traces, timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/peterzheng/Code/Python/BitgetTradingBot/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1550, in _create_direct_connection
+    transp, proto = await self._wrap_create_connection(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/peterzheng/Code/Python/BitgetTradingBot/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1268, in _wrap_create_connection
+    sock = await aiohappyeyeballs.start_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/peterzheng/Code/Python/BitgetTradingBot/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 73, in start_connection
+    sock = await _connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/peterzheng/Code/Python/BitgetTradingBot/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 208, in _connect_sock
+    await loop.sock_connect(sock, address)
+  File "/opt/anaconda3/lib/python3.12/asyncio/selector_events.py", line 651, in sock_connect
+    return await fut
+           ^^^^^^^^^
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/peterzheng/Code/Python/BitgetTradingBot/main.py", line 427, in run_bot
+    df = await fetch_spot_candles(client, SYMBOL, GRANULARITY, CANDLES_LIMIT)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/peterzheng/Code/Python/BitgetTradingBot/main.py", line 199, in fetch_spot_candles
+    data = await client.public_get("/api/v2/spot/market/candles", params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/peterzheng/Code/Python/BitgetTradingBot/main.py", line 145, in public_get
+    async with self.session.get(url, params=params) as resp:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/peterzheng/Code/Python/BitgetTradingBot/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1488, in __aenter__
+    self._resp: _RetType = await self._coro
+                           ^^^^^^^^^^^^^^^^
+  File "/Users/peterzheng/Code/Python/BitgetTradingBot/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 622, in _request
+    with timer:
+         ^^^^^
+  File "/Users/peterzheng/Code/Python/BitgetTradingBot/.venv/lib/python3.12/site-packages/aiohttp/helpers.py", line 685, in __exit__
+    raise asyncio.TimeoutError from exc_val
+TimeoutError
+2025-10-16 00:57:22,520 | INFO | 收到中断信号，退出。
+2025-10-16 00:58:41,965 | INFO | 启动 Bitget 双均线异步机器人 | MODE=PAPER | SYMBOL=BTCUSDT | 4h | fast=9 slow=21
+2025-10-16 00:58:41,965 | INFO | PAPER 初始状态: PaperState(usdt=10000.0, base=0.0, taker_fee=0.001, initial_equity=10000.0, last_price=0.0)
+2025-10-16 00:58:42,726 | INFO | GET https://api.bitget.com/api/v2/spot/market/candles | 200 | 0.76s
+2025-10-16 00:58:42,736 | INFO | 当前价=110763.02 | 估算权益=10000.00 | 收益率=0.00%
+2025-10-16 00:58:42,739 | INFO | 新K线收盘 | ts=1760544000000 | close=110763.02 | MA9=111991.75 | MA21=113201.41 | 信号=None
+2025-10-16 00:59:43,503 | INFO | GET https://api.bitget.com/api/v2/spot/market/candles | 200 | 0.76s
+2025-10-16 00:59:43,506 | INFO | 当前价=110747.13 | 估算权益=10000.00 | 收益率=0.00%
+2025-10-16 01:00:42,950 | INFO | 收到中断信号，退出。
